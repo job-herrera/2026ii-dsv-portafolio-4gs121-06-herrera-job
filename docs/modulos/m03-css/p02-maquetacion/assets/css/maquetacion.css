@@ -1,0 +1,140 @@
+/* =====================================================================
+   maquetacion.css — Componentes maquetados de ConSentidos
+   Desarrollo de Software V · Módulo III · Práctica 2
+
+   Cómo funciona
+   - Se enlaza DESPUÉS de consentidos.css y de tema.css en las seis
+     páginas con cabecera. No redefine colores: usa los tokens del tema.
+   - Solo aplica lo visto en la Unidad 2: modelo de caja, flotación,
+     posicionamiento, z-index, aspect-ratio y object-fit. Nada de
+     Flexbox, Grid ni consultas de medios (Unidad 3).
+   - No se usa !important en ninguna regla.
+
+   Secciones
+   1. Miniaturas de los servicios (float, clear, aspect-ratio, object-fit)
+   2. Figura flotante de la vacuna antirrábica (float + flow-root)
+   3. Acceso de urgencias (position: fixed y z-index)
+   4. Glosario con términos adhesivos (position: sticky)
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. Miniaturas de los servicios (servicios.html, #atencion)
+      Paso 1 de la guía.
+   --------------------------------------------------------------------- */
+#atencion .miniatura {
+   float: left;
+   /* el título y el texto la rodean */
+   width: 6rem;
+   aspect-ratio: 1;
+   /* = 1 / 1: caja cuadrada */
+   object-fit: cover;
+   /* llena la caja sin deformar */
+   margin: 0.25rem var(--e2) var(--e1) 0;
+   /* separa el texto a la derecha */
+   border-radius: var(--radio);
+}
+
+#atencion h3 {
+   clear: left;
+   /* cada servicio empieza debajo de la
+                                           miniatura anterior */
+}
+
+#atencion {
+   display: flow-root;
+   /* la sección envuelve la última
+                                           miniatura aunque su texto sea corto */
+}
+
+
+/* ---------------------------------------------------------------------
+   2. Figura flotante de la vacuna antirrábica (servicios.html, #rabia)
+      Paso 2 de la guía.
+   --------------------------------------------------------------------- */
+.figura-flotante {
+   float: right;
+   width: min(40%, 14rem);
+   /* nunca más de 14rem; en un teléfono,
+                                           el 40 % del ancho disponible */
+   margin: 0 0 var(--e2) var(--e3);
+   /* el margen va del lado del texto */
+}
+
+.figura-flotante img {
+   width: 100%;
+   aspect-ratio: 3 / 4;
+   object-fit: cover;
+}
+
+#antirrabia {
+   display: flow-root;
+   /* nuevo contexto de formato de bloque:
+                                           la tarjeta envuelve a su flotante */
+   padding: var(--e3);
+   /* la sección se muestra como tarjeta: */
+   border: 1px solid var(--borde);
+   /* sin flow-root, la foto se saldría */
+   border-radius: var(--radio);
+   /* de su borde inferior */
+   background-color: var(--superficie);
+}
+
+
+/* ---------------------------------------------------------------------
+   3. Acceso de urgencias (las seis páginas con cabecera)
+      Paso 3 de la guía. Justifica aquí el valor de z-index.
+   --------------------------------------------------------------------- */
+
+.urgencias {
+   position: fixed;
+   right: var(--e2);
+   bottom: var(--e2);
+   z-index: 2;
+   /* el pie tiene z-index: 1; basta un 2 */
+   padding: 0.6rem 1.1rem;
+   border-radius: 999px;
+   /* píldora: radio mayor que la altura */
+   background-color: #B42318;
+   /* rojo de alerta, contraste 6.5:1 */
+   color: #FFFFFF;
+   font-weight: 700;
+   text-decoration: none;
+   box-shadow: 0 2px 8px rgb(0 0 0 / 0.3);
+}
+
+.urgencias:hover {
+   background-color: #8F1D13;
+}
+
+.urgencias:focus-visible {
+   outline: 3px solid var(--foco);
+   outline-offset: 3px;
+   /* el contorno no tapa el botón */
+}
+
+.urgencias::before {
+   content: "\f095" / "";
+   /* icono de teléfono, decorativo */
+   margin-right: 0.4em;
+   font: var(--fa-font-solid);
+}
+
+/* Espacio al final del pie para que el botón no tape la última línea. */
+body>footer {
+   padding-bottom: 5rem;
+}
+
+
+/* ---------------------------------------------------------------------
+   4. Glosario con términos adhesivos (servicios.html, #glosario)
+      Paso 4 de la guía.
+   --------------------------------------------------------------------- */
+#glosario dt {
+   position: sticky;
+   top: 0;
+   padding: var(--e1) 0;
+   background-color: var(--fondo);
+   /* fondo opaco: el siguiente término
+                                           cubre al anterior */
+   border-bottom: 1px solid var(--borde);
+}
