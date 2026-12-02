@@ -1,0 +1,149 @@
+/* =====================================================================
+   adaptable.css — Diseño adaptable de ConSentidos
+   Desarrollo de Software V · Módulo III · Práctica 3 · ARCHIVO BASE
+
+   Cómo funciona
+   - Se enlaza DESPUÉS de consentidos.css, tema.css y maquetacion.css
+     en las seis páginas con cabecera. No redefine colores: usa los
+     tokens del tema.
+   - Está escrita con Mobile First: las reglas fuera de @media son las
+     del teléfono; las media queries (sintaxis de rangos) AÑADEN cambios
+     cuando hay más espacio.
+   - Solo CSS nativo, sin frameworks. No se usa !important.
+
+   Secciones
+   1. Menú del sitio con Flexbox y gap
+   2. Tarjetas de servicios con Grid (auto-fit + minmax)
+   3. Títulos con tipografía fluida (clamp)
+   4. Figura flotante: Mobile First con una media query de rango
+   5. Objetivos táctiles de al menos 24 × 24 px
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. Menú del sitio (las seis páginas)
+      Flexbox con flex-wrap y gap en la lista del menú; quita el margen
+      de "li + li". Desde 60rem (@media con rangos), en columna.
+   --------------------------------------------------------------------- */
+body>nav>ul {
+   display: flex;
+   flex-wrap: wrap;
+   /* Si no caben, pasan a otra línea */
+   gap: var(--e1);
+   /* Separación uniforme en ambos ejes */
+}
+
+body>nav>ul>li+li {
+   margin-top: 0;
+   /* gap sustituye al margen: quedan alineadas */
+}
+
+/* Con el menu lateral (desde 60rem , como en consentidos.css), las opciones van
+eb las columna. gap da la misma separacion que antes daba el margen de los <li>. */
+@media (width >=60rem) {
+   body>nav>ul {
+      flex-direction: column;
+      flex-wrap: nowrap;
+   }
+}
+
+
+/* ---------------------------------------------------------------------
+   2. Tarjetas de servicios (servicios.html, #atencion)
+      .servicios: Grid con repeat(auto-fit, minmax(min(15rem, 100%), 1fr)).
+      .servicio: tarjeta con relleno, borde, radio y fondo.
+      #atencion .miniatura: deja de flotar y ocupa el ancho de la tarjeta.
+   --------------------------------------------------------------------- */
+.servicios {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+   gap: var(--e3);
+}
+
+.servicio {
+   padding: var(--e3);
+   border: 1px solid var(--borde);
+   border-radius: var(--radio);
+   background-color: var(--superficie);
+}
+
+.servicio>h3 {
+   margin-top: 0;
+}
+
+.servicio>p {
+   margin-bottom: 0;
+}
+
+#atencion .miniatura {
+   float: none;
+   width: 100%;
+   aspect-ratio: 4 / 3;
+   margin: 0 0 var(--e2);
+}
+
+
+/* ---------------------------------------------------------------------
+   3. Títulos de sección con tipografía fluida (todas las páginas)
+      section > h2 con clamp(MÍNIMO, IDEAL en rem + vw, MÁXIMO).
+   --------------------------------------------------------------------- */
+section>h2 {
+   font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2rem);
+}
+
+/* ==========================================================================
+   Sección 4: La figura flotante con Mobile First
+   ========================================================================== */
+.figura-flotante {
+   float: none;
+   width: min(100%, 14rem);
+   margin: 0 auto var(--e2);
+}
+
+@media (width >=48em) {
+   .figura-flotante {
+      float: right;
+      width: min(40%, 14rem);
+      margin: 0 0 var(--e2) var(--e3);
+      /* El margen va del lado del texto */
+   }
+}
+
+
+/* ---------------------------------------------------------------------
+   4. Figura flotante de la vacuna antirrábica (servicios.html, #rabia)
+      Base (teléfono): sin flotar y centrada.
+      @media (width >= 48em): vuelve a flotar a la derecha.
+   --------------------------------------------------------------------- */
+.figura-flotante {
+   float: none;
+   width: min(100%, 14rem);
+   margin: 0 auto var(--e2);
+}
+
+@media (width >=48em) {
+   .figura-flotante {
+      float: right;
+      width: min(40%, 14rem);
+      margin: 0 0 var(--e2) var(--e3);
+      /* el margen, del lado del texto */
+   }
+}
+
+
+/* ---------------------------------------------------------------------
+   5. Objetivos táctiles (WCAG 2.2, criterio 2.5.8, nivel AA)
+      Lo que mediste por debajo de 24 × 24 px a 320 px de ancho.
+   --------------------------------------------------------------------- */
+body>footer p>a {
+   display: inline-block;
+   /* Permite aplicar alto mínimo y relleno */
+   min-height: 24px;
+   padding-block: 0.125rem;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+   width: 1.5rem;
+   /* Equivale a 24 px con la letra por defecto */
+   height: 1.5rem;
+}
