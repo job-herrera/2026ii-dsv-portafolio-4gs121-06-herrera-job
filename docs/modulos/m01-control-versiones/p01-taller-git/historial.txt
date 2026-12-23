@@ -1,0 +1,40 @@
+commit 62d6853f36fe8f8a5dc4d6053ab0649e6a6d16c9
+Author: Job Herrera <323233428+job-herrera@users.noreply.github.com>
+Date:   Tue Dec 22 20:20:29 2026 -0500
+
+    feat: mostrar el logotipo en el encabezado
+
+ index.html | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit b2c711fc0f0d379ed1b96a6b98f412d6a8c85dba
+Author: Job Herrera <323233428+job-herrera@users.noreply.github.com>
+Date:   Tue Dec 22 20:19:58 2026 -0500
+
+    refactor: vaciar la lista sin reasignar innerHTML
+
+ assets/js/app.js | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+commit a776147e020dacd80ee6ab2675e0986338b817b0
+Author: Job Herrera <323233428+job-herrera@users.noreply.github.com>
+Date:   Tue Dec 22 20:19:12 2026 -0500
+
+    feat: agregar seccion de horarios de atencion
+
+ index.html | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+commit f2129a5d12d27010c55168af6d1ebcdcb124520a
+Author: Job Herrera <323233428+job-herrera@users.noreply.github.com>
+Date:   Tue Dec 22 20:16:32 2026 -0500
+
+    feat: crear estructura inicial del sitio de ConSentidos
+
+ .gitignore             |  16 ++++++++
+ README.md              | 102 +++++++++++++++++++++++++++++++++++++++++++++++++
+ assets/css/estilos.css |  54 ++++++++++++++++++++++++++
+ assets/img/logo.svg    |   8 ++++
+ assets/js/app.js       |  40 +++++++++++++++++++
+ index.html             |  22 +++++++++++
+ 6 files changed, 242 insertions(+)
